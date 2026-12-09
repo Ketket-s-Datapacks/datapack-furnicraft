@@ -2,6 +2,8 @@
 function ketket_furnitures:place/frame/quarantine
 execute as @a[scores={fc.convert=1..}] run function ketket_furnitures:legacy/convert
 scoreboard players enable @a fc.convert
+tag @a[tag=fc.legacy_notice,predicate=!ketket_furnitures:legacy/held_item] remove fc.legacy_notice
+execute as @a[tag=!fc.legacy_notice,predicate=ketket_furnitures:legacy/held_item] run function ketket_furnitures:legacy/notify
 
 execute as @e[tag=furniture,type=interaction] at @s if entity @e[type=player,distance=..8] at @s run function ketket_furnitures:furniture_tick2
 execute as @e[tag=blockchecker,type=#ketket_furnitures:blockcheckers] at @s if entity @e[type=player,distance=..8] at @s run function ketket_furnitures:furniture_tick
