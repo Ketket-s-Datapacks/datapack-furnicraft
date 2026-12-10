@@ -1,11 +1,10 @@
 execute as @e[type=block_display,tag=furniture] run data modify entity @s view_range set value 0.7f
 
-tellraw @a ["","[",{"text":"FurniCraft v7.7","color":"gold"},"] ",{"text":"Datapack has been reloaded. Check if there is a new version available. ","color":"green"},{"text":"Modrinth","underlined":true,"color":"white",click_event:{"action":"open_url","url":"https://modrinth.com/datapack/ketkets-furnicraft"}}]
+tellraw @a ["","[",{"text":"FurniCraft v7.8","color":"gold"},"] ",{"text":"Datapack has been reloaded. Check if there is a new version available. ","color":"green"},{"text":"Modrinth","underlined":true,"color":"white",click_event:{"action":"open_url","url":"https://modrinth.com/datapack/ketkets-furnicraft"}}]
 
 #> scoreboards
 scoreboard objectives add Sneaking_ch minecraft.custom:minecraft.sneak_time
 scoreboard objectives add woodcount dummy
-scoreboard objectives add ket.place dummy
 scoreboard objectives add woolcount dummy
 scoreboard objectives add mailstoragecounter dummy
 scoreboard objectives add fc.switcher dummy
@@ -37,3 +36,6 @@ data modify storage minecraft:colorholder color set value {red:{carpet:"red_carp
 #> carpenterbench block update
 execute as @e[tag=furniture,type=block_display,tag=benchmain] at @s if block ~ ~ ~ minecraft:chest run setblock ~ ~ ~ minecraft:trapped_chest{CustomName:'[{"text":"Carpenter Bench"}]'} replace 
 
+function ketket_furnitures:legacy/cleanup_markers
+
+function ketket_placement:cleanup_detectors

@@ -1,7 +1,6 @@
 #> scoreboards
 scoreboard objectives remove Sneaking_ch
 scoreboard objectives remove woodcount
-scoreboard objectives remove ket.place
 scoreboard objectives remove woolcount 
 scoreboard objectives remove mailstoragecounter 
 scoreboard objectives remove fc.switcher 
@@ -30,3 +29,5 @@ kill @e[tag=furniture]
 kill @e[tag=sitable]
 
 tellraw @a ["","[FurniCraft]",{"text":" Datapack successfully uninstalled. All Furnicraft materials cleared from loaded chunks. You can safely disable datapack.","color":"dark_green"}]
+
+schedule clear ketket_furnitures:legacy/cleanup_markers
